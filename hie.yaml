@@ -1,2 +1,16 @@
 cradle:
   stack:
+    - path: "./src"
+      component: "judge-hs:lib"
+
+    - path: "./app/Main.hs"
+      component: "judge-hs:exe:judge-hs"
+
+    - path: "./app/Paths_judge_hs.hs"
+      component: "judge-hs:exe:judge-hs"
+
+    - path: "./test"
+      component: "judge-hs:test:judge-hs-doctest"
+
+    - path: "./test"
+      component: "judge-hs:test:judge-hs-test"
