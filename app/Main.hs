@@ -6,7 +6,7 @@ import Data.List ( sort, isSuffixOf )
 import Data.Time ( diffUTCTime, getCurrentTime )
 import System.Environment ( getArgs, getProgName )
 import System.Directory ( listDirectory )
-import System.FilePath ( (</>), isExtensionOf, takeFileName )
+import System.FilePath ( (</>), isExtensionOf, takeFileName, replaceExtension)
 import System.IO ( hGetContents )
 import System.Process
     ( createProcess,
@@ -17,10 +17,10 @@ import System.Process
 main :: IO ()
 main = do
     probid:projid:_ <- getArgs
-    fs <- sort . filter (isExtensionOf "txt") 
-            <$> listDirectory ("test" </> "case" </> probid </> "in")
-    let ins  = map (("test" </>) . ("case" </>) . (probid </>) . ("in" </>)) fs
-    let outs = map (("test" </>) . ("case" </>) . (probid </>) . ("out" </>)) fs
+    fs <- sort . filter (isExtensionOf "in") 
+            <$> listDirectory ("test" </> "case" </> probid {- </> "in" -})
+    let ins  = map (("test" </>) . ("case" </>) . (probid </>) {- . ("in" </>) -}) fs
+    let outs = map (("test" </>) . ("case" </>) . (probid </>) . (`replaceExtension` "out")) fs
     loop projid ins outs
 
 loop :: String -> [FilePath] -> [FilePath] -> IO ()
